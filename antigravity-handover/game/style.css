@@ -1,0 +1,252 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 25%, #1d1530 0%, #0d0c16 62%, #07070c 100%);
+  color: #f3efe6;
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  user-select: none;
+}
+
+.arcade-shell {
+  width: 100vw;
+  height: 100vh;
+  padding: 10px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.top-bar {
+  width: min(100%, 1280px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 14px;
+  background: linear-gradient(180deg, rgba(30, 26, 46, 0.92), rgba(16, 14, 26, 0.94));
+  border: 1px solid rgba(255, 214, 140, 0.22);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 24px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #f59e0b, #dc2626);
+  color: #120b09;
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+}
+
+.brand-title {
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: 20px;
+  letter-spacing: 0.1em;
+  color: #ffe7b8;
+}
+
+.brand-sub {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: #a9a2be;
+  padding-left: 8px;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tool-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.07);
+  color: #efe9dc;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.tool-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 214, 140, 0.48);
+}
+
+.tool-btn:active {
+  transform: translateY(1px);
+}
+
+.tool-btn-accent {
+  background: linear-gradient(180deg, rgba(220, 62, 54, 0.85), rgba(162, 34, 34, 0.9));
+  border-color: rgba(255, 196, 120, 0.45);
+}
+
+.tool-btn-accent:hover {
+  background: linear-gradient(180deg, rgba(239, 76, 66, 0.95), rgba(185, 42, 42, 0.95));
+}
+
+.stage-frame {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#game-canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0c0a14;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 210, 140, 0.28);
+  box-shadow:
+    0 22px 54px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+  outline: none;
+}
+
+.controls-dock {
+  width: min(100%, 1280px);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.player-card,
+.center-card {
+  background: rgba(16, 14, 28, 0.92);
+  border-radius: 9px;
+  padding: 7px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.p1-card {
+  border-left: 4px solid #ff5a3c;
+}
+
+.p2-card {
+  border-right: 4px solid #38bdf8;
+}
+
+.center-card {
+  justify-content: center;
+  align-items: center;
+  border-color: rgba(255, 214, 140, 0.22);
+}
+
+.player-tag,
+.center-tag {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.p1-card .player-tag {
+  color: #ff8e6e;
+}
+
+.p2-card .player-tag {
+  color: #67e8f9;
+  text-align: right;
+}
+
+.center-tag {
+  color: #ffd584;
+}
+
+.key-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: 11.5px;
+  color: #d7d1e4;
+}
+
+.p2-card .key-group {
+  justify-content: flex-end;
+}
+
+.key-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.keycap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 21px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #2b2740, #191628);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.6);
+  color: #fff6e5;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.keycap.atk-p1 {
+  background: linear-gradient(180deg, #7c2319, #4c120d);
+  border-color: rgba(255, 134, 96, 0.65);
+  color: #ffd7c9;
+}
+
+.keycap.atk-p2 {
+  background: linear-gradient(180deg, #164e63, #0b2d3c);
+  border-color: rgba(103, 232, 249, 0.65);
+  color: #cffafe;
+}
+
+@media (max-width: 1020px) {
+  .controls-dock {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .center-card {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
